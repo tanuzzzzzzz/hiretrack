@@ -1,14 +1,33 @@
 # HireTrack
 
-A job application tracker with a searchable pipeline, interview calendar and resume comparison tool.
+Track applications from submission to offer, schedule interviews, and compare a résumé with a job description. The demo opens with 12 fictional applications so you can explore the dashboard before creating an account.
 
 **React · Tailwind CSS · Recharts · FastAPI · SQLAlchemy · PostgreSQL**
 
+[Run locally](#run-locally) · [React dashboard](main.jsx) · [FastAPI routes](app.py) · [API tests](test_app.py)
+
 ![HireTrack demo dashboard with fictional applications](dashboard.png)
 
-## Try it in two minutes
+## Run locally
 
-Open the app to explore twelve fictional applications. No account is required for the demo. Changes to demo records reset when the page reloads.
+With Git, Python 3.12 and Node.js 24 installed, run these commands on macOS or Linux. The local version uses SQLite.
+
+```sh
+git clone https://github.com/tanuzzzzzzz/hiretrack.git
+cd hiretrack
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+npm ci
+npm run build
+python -m uvicorn app:app
+```
+
+Open [HireTrack](http://localhost:8000) or the [interactive API docs](http://localhost:8000/docs). For hot reload, run `npm run dev` in a second terminal with the API running. Vite proxies /api to port 8000.
+
+## Try the demo
+
+Changes to demo records reset when the page reloads.
 
 1. Click **Interviews** to filter the applications list. Open a record, adjust the interview time and save.
 2. Open **Calendar** and select the event. Export the saved time as an ICS file, then import it into your calendar for a 30-minute reminder. Events last one hour. Changing a job out of Interview clears its scheduled time.
@@ -26,21 +45,6 @@ docker compose up --build
 ```
 
 Open [localhost:8000](http://localhost:8000). Keep the same database password when reusing the volume. For repeated starts, store both values in an untracked local .env file. Changing the JWT secret ends existing sessions.
-
-## Run without Docker
-
-Use Python 3.12 and Node.js 24. SQLite is the default local database.
-
-```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-npm ci
-npm run build
-python -m uvicorn app:app
-```
-
-Open [localhost:8000](http://localhost:8000) or the [interactive API docs](http://localhost:8000/docs). For hot reload, run `npm run dev` in a second terminal with the API running. Vite proxies /api to port 8000.
 
 ## Design decisions
 
